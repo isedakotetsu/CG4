@@ -188,8 +188,69 @@ Model2* Model2::CreateSquare(int max) {
 	return instance;
 }
 
+Model2* Model2::CreateRing(int division) {
+	Model2* instance = new Model2;
 
+	if (division < 3) {
+		division = 3;
+	}
 
+	std::vector<Mesh::VertexPosNormalUv> vertices;
+	std::vector<uint32_t> indices;
+
+	const float outerRadius = 1.0f;
+	const float innerRadius = 0.5f;
+	const float radStep = 2.0f * std::numbers::pi_v<float> / static_cast<float>(division);
+
+	vertices.reserve(division * 4);
+	indices.reserve(division * 6);
+
+	for (int i = 0; i < division; ++i) {
+		float rad = i * radStep;
+		float nextRad = (i + 1) * radStep;
+
+		float sin = std::sin(rad);
+		float cos = std::cos(rad);
+		float sinNext = std::sin(nextRad);
+		float cosNext = std::cos(nextRad);
+
+		float u = static_cast<float>(i) / static_cast<float>(division);
+		float uNext = static_cast<float>(i + 1) / static_cast<float>(division);
+
+		Vector3 normal = {0.0f, 0.0f, 1.0f};
+
+		vertices.push_back({
+		    {-sin * outerRadius, cos * outerRadius, 0.0f},
+            normal, {u, 0.0f}
+        });
+		vertices.push_back({
+		    {-sinNext * outerRadius, cosNext * outerRadius, 0.0f},
+            normal, {uNext, 0.0f}
+        });
+		vertices.push_back({
+		    {-sin * innerRadius, cos * innerRadius, 0.0f},
+            normal, {u, 1.0f}
+        });
+		vertices.push_back({
+		    {-sinNext * innerRadius, cosNext * innerRadius, 0.0f},
+            normal, {uNext, 1.0f}
+        });
+
+		uint32_t start = static_cast<uint32_t>(i * 4);
+
+		
+		indices.push_back(start + 0);
+		indices.push_back(start + 2);
+		indices.push_back(start + 1);
+
+		indices.push_back(start + 1);
+		indices.push_back(start + 2);
+		indices.push_back(start + 3);
+	}
+
+	instance->InitializeFromVertices(vertices, indices);
+	return instance;
+}
 
 void Model2::PreDraw(ID3D12GraphicsCommandList* commandList) { ModelCommon2::GetInstance()->PreDraw(commandList); }
 
