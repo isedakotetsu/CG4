@@ -19,7 +19,6 @@ public:
 private:
 	
 	Model2* model2_ = nullptr;
-	Model2* model3_ = nullptr;
 	WorldTransform worldTransform_;
 	UpData* upData_ = nullptr;
 	Camera camera_;
