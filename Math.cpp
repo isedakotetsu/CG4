@@ -369,26 +369,24 @@ Matrix4x4 MakeRotateZMatrix(float radian) {
 
 Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate) {
 
-	Matrix4x4 result = {};
+	// スケーリング行列の作成
+	Matrix4x4 matScale = MakeScaleMatrix(scale);
 
-	// 拡大縮小行列
-	Matrix4x4 scaleMatrix = MakeScaleMatrix(scale);
-	// 回転行列
-	Matrix4x4 rotateXMatrix = MakeRotateXMatrix(rotate.x);
-	Matrix4x4 rotateYMatrix = MakeRotateYMatrix(rotate.y);
-	Matrix4x4 rotateZMatrix = MakeRotateZMatrix(rotate.z);
-	// 平行移動行列
-	Matrix4x4 translationMatrix = MakeTranslateMatrix(translate);
-	// 拡大縮小行列と回転行列を掛け算
-	result = Multiply(scaleMatrix, rotateXMatrix);
-	// さらにY軸回転行列を掛け算
-	result = Multiply(result, rotateYMatrix);
-	// さらにZ軸回転行列を掛け算
-	result = Multiply(result, rotateZMatrix);
-	// 最後に平行移動行列を掛け算
-	result = Multiply(result, translationMatrix);
+	Matrix4x4 matRotX = MakeRotateXMatrix(rotate.x);
+	Matrix4x4 matRotY = MakeRotateYMatrix(rotate.y);
+	Matrix4x4 matRotZ = MakeRotateZMatrix(rotate.z);
+	// 回転行列の合成
+	Matrix4x4 matRot = matRotZ * matRotX * matRotY;
 
-	return result;
+	// 平行移動行列の作成
+	Matrix4x4 matTrans = MakeTranslateMatrix(translate);
+
+	// スケーリング、回転、平行移動の合成
+	Matrix4x4 matTransform = matScale * matRot * matTrans;
+
+	return matTransform;
+
+	
 }
 
 float EaseIn(float x1, float x2, float t) {

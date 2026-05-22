@@ -19,10 +19,14 @@ public:
 private:
 	
 	Model2* model2_ = nullptr;
-	WorldTransform worldTransform_;
 	UpData* upData_ = nullptr;
 	Camera camera_;
 	uint32_t textureHandle_ = 0;
+
+	static const int kObjectCount = 10;
+	static constexpr float radius = 5.0f;
+
+	WorldTransform worldTransforms_[kObjectCount];
 
 
 };
