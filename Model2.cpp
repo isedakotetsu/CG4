@@ -151,7 +151,7 @@ Model2* Model2::CreateSquare(int max) {
 		float offset = i * 2.0f;
 
 		// 左下
-		vertices[index + 0].pos = {offset - 1.0f, -1.0f, 0.0f};
+		vertices[index + 0].pos = {offset - 1.0f, -3.0f, 0.0f};
 		vertices[index + 0].uv = {0, 1};
 		vertices[index + 0].normal = {0, 0, 1};
 
@@ -166,7 +166,7 @@ Model2* Model2::CreateSquare(int max) {
 		vertices[index + 2].normal = {0, 0, 1};
 
 		// 右上
-		vertices[index + 3].pos = {offset + 1.0f, 1.0f, 0.0f};
+		vertices[index + 3].pos = {offset + 1.0f, 3.0f, 0.0f};
 		vertices[index + 3].uv = {1, 0};
 		vertices[index + 3].normal = {0, 0, 1};
 	}
