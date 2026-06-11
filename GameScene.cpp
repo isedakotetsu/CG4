@@ -15,7 +15,7 @@ void GameScene::Initialize()
 
 void GameScene::UpDate() 
 { 
-	particle_->UpDate();
+	particle_->Update();
 }
 
 void GameScene::Draw() 
@@ -24,7 +24,7 @@ void GameScene::Draw()
 
 	Model::PreDraw();
 
-	particle_->Draw(&camera_); 
+	particle_->Draw(camera_); 
 
 	Model::PostDraw();
 }

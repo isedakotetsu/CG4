@@ -3,18 +3,20 @@
 
 using namespace KamataEngine;
 
-class Particle 
-{
+class Particle {
+
 public:
+	
 	void Initialize(Model* model);
 
-	void UpDate();
+	void Update();
 
-	void Draw(Camera* camera);
-
-	 ~Particle();
+	void Draw(Camera& camera);
 
 private:
+	
 	WorldTransform worldTransform_;
 	Model* model_ = nullptr;
+	ObjectColor objectColor_;
+	Vector4 color_;
 };
