@@ -1,6 +1,6 @@
 #include "Particle.h"
 #include "Update.h"
-
+#include <algorithm>
 void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) 
 {
 	assert(model);
@@ -22,11 +22,27 @@ void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity)
 // 更新
 void Particle::Update() 
 {
+	if (isFinished_)
+	{
+		return;
+	}
+
+	counter_ += 1.0f / 60.0f;
+
+	if (counter_ >= kDuration) 
+	{
+		counter_ = kDuration;
+		isFinished_ = true;
 	
+	}
+
+
 	
 	objectColor_.SetColor(color_);
 
 	worldTransform_.translation_ += velocity_;
+
+	color_.w = std::clamp(1.0f - counter_ / kDuration, 0.0f, 1.0f);
 	// 行列を更新
 	WorldTransformUpdate(worldTransform_);
 }

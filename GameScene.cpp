@@ -26,6 +26,17 @@ void GameScene::Initialize()
 
 void GameScene::UpDate() 
 { 
+	//一定時間で消える
+	particles.remove_if([](Particle* particle) 
+		{ 
+			if (particle->IsFinished())
+			{
+				delete particle;
+				return true;
+			}
+			return false;
+		});
+
 	for (Particle* particle : particles) 
 	{
 		particle->Update();
