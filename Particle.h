@@ -1,25 +1,25 @@
 #pragma once
 #include <KamataEngine.h>
 
-using namespace KamataEngine;
+
 
 class Particle {
 
 public:
-	void Initialize(Model* model, Vector3 position, Vector3 velocity);
+	void Initialize(KamataEngine::Model* model, KamataEngine::Vector3 position, KamataEngine::Vector3 velocity);
 
 	void Update();
 
-	void Draw(Camera& camera);
+	void Draw(KamataEngine::Camera& camera);
 
 	bool IsFinished() const { return isFinished_; }
 
 private:
-	WorldTransform worldTransform_;
-	Model* model_ = nullptr;
-	ObjectColor objectColor_;
-	Vector4 color_;
-	Vector3 velocity_;
+	KamataEngine::WorldTransform worldTransform_;
+	KamataEngine::Model* model_ = nullptr;
+	KamataEngine::ObjectColor objectColor_;
+	KamataEngine::Vector4 color_;
+	KamataEngine::Vector3 velocity_;
 
 	bool isFinished_ = false;
 	float counter_ = 0.0f;

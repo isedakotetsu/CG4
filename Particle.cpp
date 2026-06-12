@@ -1,6 +1,8 @@
 #include "Particle.h"
 #include "Update.h"
 #include <algorithm>
+
+using namespace KamataEngine;
 void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) 
 {
 	assert(model);

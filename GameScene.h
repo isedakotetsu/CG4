@@ -2,7 +2,7 @@
 #include <KamataEngine.h>
 #include "Particle.h"
 
-using namespace KamataEngine;
+
 
 class GameScene 
 {
@@ -13,14 +13,14 @@ public:
 
 	void Draw();
 
-	void ParticleBorn(Vector3 position);
+	void ParticleBorn(KamataEngine::Vector3 position);
 
 	~GameScene();
 
 private:
 	//パーティクル３Dモデルデータ
-	Model* modelParticle_ = nullptr;
+	KamataEngine::Model* modelParticle_ = nullptr;
 	//パーティクル
 	std::list<Particle*> particles;
-	Camera camera_;
+	KamataEngine::Camera camera_;
 };
