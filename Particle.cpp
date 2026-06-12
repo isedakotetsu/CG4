@@ -1,7 +1,7 @@
 #include "Particle.h"
 #include "Update.h"
 
-void Particle::Initialize(Model* model, Vector3 position) 
+void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) 
 {
 	assert(model);
 
@@ -11,6 +11,8 @@ void Particle::Initialize(Model* model, Vector3 position)
 	
 	worldTransform_.Initialize();
 	worldTransform_.translation_ = position;
+	worldTransform_.scale_ = {0.2f, 0.2f, 0.2f};
+	velocity_ = velocity;
 
 
 	objectColor_.Initialize();
@@ -24,7 +26,7 @@ void Particle::Update()
 	
 	objectColor_.SetColor(color_);
 
-	worldTransform_.translation_ += {0.0f, 0.1f, 0.0f};
+	worldTransform_.translation_ += velocity_;
 	// 行列を更新
 	WorldTransformUpdate(worldTransform_);
 }

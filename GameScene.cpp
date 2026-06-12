@@ -1,4 +1,9 @@
 #include "GameScene.h"
+#include <random>
+
+std::random_device seedGenerator;
+std::mt19937 randomEngine(seedGenerator());
+std::uniform_real_distribution<float> distribution(-1.0f, 1.0f);
 
 void GameScene::Initialize()
 { 
@@ -7,11 +12,12 @@ void GameScene::Initialize()
 	camera_.Initialize();
 	for (int i = 0; i < 150; i++) 
 	{
-		Vector3 ParticlePosition = {0.5f * i, 0.0f, 0.0f};
-		// パーティクルの生成
+		Vector3 ParticlePosition = {0.0f, 0.0f, 0.0f};
+		Vector3 ParticleVelocity = {distribution(randomEngine), distribution(randomEngine), distribution(randomEngine)};
+		// パーティクルの生成 
 		Particle* particle = new Particle();
 		// パーティクルの初期化
-		particle->Initialize(modelParticle_, ParticlePosition);
+		particle->Initialize(modelParticle_, ParticlePosition, ParticleVelocity);
 		particles.push_back(particle);
 	}
 	
