@@ -10,22 +10,21 @@ void GameScene::Initialize()
 	// 3Dモデルデータの生成
 	modelParticle_ = Model::CreateSphere(4, 4); 
 	camera_.Initialize();
-	for (int i = 0; i < 150; i++) 
-	{
-		Vector3 ParticlePosition = {0.0f, 0.0f, 0.0f};
-		Vector3 ParticleVelocity = {distribution(randomEngine), distribution(randomEngine), distribution(randomEngine)};
-		// パーティクルの生成 
-		Particle* particle = new Particle();
-		// パーティクルの初期化
-		particle->Initialize(modelParticle_, ParticlePosition, ParticleVelocity);
-		particles.push_back(particle);
-	}
 	
-
+	//乱数の初期化
+	srand((unsigned)time(NULL));
 }
 
 void GameScene::UpDate() 
 { 
+	//確率で発生
+	if (rand() % 20 == 0)
+	{
+		Vector3 position = {distribution(randomEngine) * 30.0f, distribution(randomEngine) * 20.0f, 0};
+
+		ParticleBorn(position);
+	}
+
 	//一定時間で消える
 	particles.remove_if([](Particle* particle) 
 		{ 
@@ -54,6 +53,22 @@ void GameScene::Draw()
 	}
 
 	Model::PostDraw();
+}
+
+void GameScene::ParticleBorn(Vector3 position)
+{
+	
+
+	for (int i = 0; i < 150; i++)
+	{
+		Vector3 ParticlePosition = position;
+		Vector3 ParticleVelocity = {distribution(randomEngine), distribution(randomEngine), distribution(randomEngine)};
+		// パーティクルの生成
+		Particle* particle = new Particle();
+		// パーティクルの初期化
+		particle->Initialize(modelParticle_, ParticlePosition, ParticleVelocity);
+		particles.push_back(particle);
+	}
 }
 
 GameScene::~GameScene() 

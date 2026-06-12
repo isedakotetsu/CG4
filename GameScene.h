@@ -13,6 +13,8 @@ public:
 
 	void Draw();
 
+	void ParticleBorn(Vector3 position);
+
 	~GameScene();
 
 private:
