@@ -1,7 +1,7 @@
 #include "Particle.h"
 #include "Update.h"
 
-void Particle::Initialize(Model* model) 
+void Particle::Initialize(Model* model, Vector3 position) 
 {
 	assert(model);
 
@@ -10,6 +10,7 @@ void Particle::Initialize(Model* model)
 	
 	
 	worldTransform_.Initialize();
+	worldTransform_.translation_ = position;
 
 
 	objectColor_.Initialize();

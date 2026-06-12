@@ -19,6 +19,6 @@ private:
 	//パーティクル３Dモデルデータ
 	Model* modelParticle_ = nullptr;
 	//パーティクル
-	Particle* particle_ = nullptr;
+	std::list<Particle*> particles;
 	Camera camera_;
 };
