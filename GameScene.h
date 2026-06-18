@@ -1,6 +1,7 @@
 #pragma once
 #include <KamataEngine.h>
-#include "Model2.h"
+#include "Title.h"
+
 
 
 using namespace KamataEngine;
@@ -17,6 +18,10 @@ public:
 
 private:
 	
-	Model2* model2_ = nullptr;
+	Title* title_ = nullptr;
+	KamataEngine::Model* Titlemodel_ = nullptr;
+	KamataEngine::Camera camera_;
+	KamataEngine::WorldTransform worldTransform_;
+	KamataEngine::Model* model_ = nullptr;
 
 };

@@ -1,35 +1,47 @@
+#include "GameScene.h"
 #include "KamataEngine.h"
-
 
 using namespace KamataEngine;
 
-// Windowsアプリでのエントリーポイント(main関数)
-int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
+// Windowsアプリでのエントリーポイント
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
-    // エンジンの初期化
-    Initialize(L"LE3D_02_イセダ_コテツ");
+	// エンジン初期化
+	Initialize(L"LE3D_02_イセダ_コテツ");
+	// DirectX取得
+	DirectXCommon* dxCommon = DirectXCommon::GetInstance();
 
-    // DirectXCommonインスタンスの取得
-    DirectXCommon* dxCommon = DirectXCommon::GetInstance();
+	// シーン生成
+	GameScene* gameScene = nullptr;
+	gameScene = new GameScene();
+	gameScene->Initialize();
 
-    // メインループ
-    while (true) {
-        // エンジンの更新
-        if (Update()) {
-            break;
-        }
+	// メインループ
+	while (true) {
 
-        // 描画開始
-        dxCommon->PreDraw();
+		// エンジン更新（終了チェック）
+		if (Update()) {
+			break;
+		}
 
-        // 描画終了
-        dxCommon->PostDraw();
-    }
+		// シーン更新
+		gameScene->UpDate();
 
-    // エンジンの終了処理
-    Finalize();
+		// 描画開始
+		dxCommon->PreDraw();
 
-    return 0;
+		// シーン描画
+		gameScene->Draw();
+
+		// 描画終了
+		dxCommon->PostDraw();
+	}
+
+	delete gameScene;
+	gameScene = nullptr;
+
+	// エンジン終了
+	Finalize();
+
+	return 0;
 }
-
-
