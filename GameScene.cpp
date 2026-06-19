@@ -16,7 +16,7 @@ void GameScene::Initialize()
 	for (int s = 0; s < kStarCount; s++) {
 		starStartTimes_[s] = ((float)rand() / RAND_MAX) * 3.0f;
 
-		starPositions_[s].x = -5.0f + ((float)rand() / RAND_MAX) * 40.0f;
+		starPositions_[s].x = -3.0f + ((float)rand() / RAND_MAX) * 40.0f;
 		starPositions_[s].y = -3.0f + ((float)rand() / RAND_MAX) * 24.0f;
 		starPositions_[s].z = 0.0f;
 
@@ -59,21 +59,24 @@ void GameScene::UpDate()
 	fade_->Update();
 
 	float alpha = fade_->GetModelFadeOutAlpha();
-	objectColor_.SetColor(Vector4(1, 1, 1, alpha));
+	objectColor_.SetColor(Vector4(2, 2, 2, alpha));
 
 	for (int s = 0; s < kStarCount; s++)
 	{
-		float elapsed = gameTimer_ - starStartTimes_[s];
+		float elapsed = fmodf(gameTimer_ - starStartTimes_[s], kLoopTime);
 
-		if (elapsed > 0.0f) {
+		if (elapsed < 0.0f) 
+		{
+			elapsed += kLoopTime;
+		}
+
+		if (elapsed <= 0.5f) 
+		{
 			float t = elapsed / 0.5f;
-
-			if (t > 1.0f) {
-				t = 1.0f;
-			}
-
 			starCurrentScale_[s] = starScales_[s] * t;
-		} else {
+		} 
+		else 
+		{
 			starCurrentScale_[s] = 0.0f;
 		}
 
@@ -92,12 +95,10 @@ void GameScene::Draw() {
 
 	Model2::PreDraw(dxCommon->GetCommandList());
 
-	for (int s = 0; s < kStarCount; s++) {
+	for (int s = 0; s < kStarCount; s++) 
+	{
 
-		if (gameTimer_ < starStartTimes_[s]) 
-		{
-			continue;
-		}
+		
 
 		for (int i = 0; i < kObjectCount; i++)
 		{

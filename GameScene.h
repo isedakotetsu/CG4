@@ -30,6 +30,7 @@ private:
 
 	static const int kStarCount = 30;   // 星の数
 	static const int kObjectCount = 10; 
+	const float kLoopTime = 1.0f;
 
 	WorldTransform worldTransforms_[kStarCount][kObjectCount];
 
