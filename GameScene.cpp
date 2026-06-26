@@ -11,18 +11,38 @@ void GameScene::Initialize()
 	stage_ = new Stage();
 	stage_->Initialize();
 
+	player_ = new player();
+
+	model2_ = Model::CreateFromOBJ("ningen", true);
+	Vector3 playerPos = {0.0f, 0.0f, 5.0f};
+
+
+	player_->Initialize(model2_, &camera_, playerPos);
+
 	
 }
 
 void GameScene::UpDate()
-{ stage_->UpDate(); }
+{
+	stage_->UpDate();
+    player_->UpDate(); 
+}
 
 void GameScene::Draw()
 {
-	
+	DirectXCommon* dxCommon = DirectXCommon::GetInstance();
+
 	Sprite::PreDraw();
 	stage_->Draw();
 	Sprite::PostDraw();
+
+
+	dxCommon->ClearDepthBuffer();
+	Model::PreDraw();
+
+	player_->Draw();
+	
+	Model::PostDraw();
 }
 
 

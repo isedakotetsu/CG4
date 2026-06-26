@@ -1,7 +1,7 @@
 #pragma once
 #include <KamataEngine.h>
 #include "Stage.h"
-
+#include "player.h"
 
 
 using namespace KamataEngine;
@@ -23,5 +23,8 @@ private:
 	KamataEngine::Camera camera_;
 	KamataEngine::WorldTransform worldTransform_;
 	KamataEngine::Model* model_ = nullptr;
+	player* player_ = nullptr;
+	KamataEngine::Model* model2_ = nullptr;
+
 
 };
