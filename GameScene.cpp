@@ -8,25 +8,21 @@ void GameScene::Initialize()
 
 	camera_.Initialize();
 
-	title_ = new Title();
+	stage_ = new Stage();
+	stage_->Initialize();
 
-	Titlemodel_ = Model::CreateFromOBJ("title", true);
-
-	Vector3 TitlePos = {0.0f, 0.0f, 0.0f};
-	title_->Initialize(Titlemodel_, &camera_, TitlePos);
+	
 }
 
 void GameScene::UpDate()
-{
-	title_->Update();
-}
+{ stage_->UpDate(); }
 
 void GameScene::Draw()
 {
 	
-	Model::PreDraw();
-	title_->Draw();
-	Model::PostDraw();
+	Sprite::PreDraw();
+	stage_->Draw();
+	Sprite::PostDraw();
 }
 
 

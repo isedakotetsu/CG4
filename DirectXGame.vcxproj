@@ -166,7 +166,7 @@
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Math.cpp" />
-    <ClCompile Include="Title.cpp" />
+    <ClCompile Include="Stage.cpp" />
     <ClCompile Include="UpData.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -269,7 +269,7 @@
   <ItemGroup>
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="Math.h" />
-    <ClInclude Include="Title.h" />
+    <ClInclude Include="Stage.h" />
     <ClInclude Include="UpData.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

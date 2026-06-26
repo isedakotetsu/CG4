@@ -1,6 +1,6 @@
 #pragma once
 #include <KamataEngine.h>
-#include "Title.h"
+#include "Stage.h"
 
 
 
@@ -18,7 +18,7 @@ public:
 
 private:
 	
-	Title* title_ = nullptr;
+	Stage* stage_ = nullptr;
 	KamataEngine::Model* Titlemodel_ = nullptr;
 	KamataEngine::Camera camera_;
 	KamataEngine::WorldTransform worldTransform_;
