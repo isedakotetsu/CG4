@@ -167,6 +167,7 @@
     <ClCompile Include="graph.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Math.cpp" />
+    <ClCompile Include="number.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="Stage.cpp" />
     <ClCompile Include="UpData.cpp" />
@@ -272,6 +273,7 @@
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="graph.h" />
     <ClInclude Include="Math.h" />
+    <ClInclude Include="number.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="Stage.h" />
     <ClInclude Include="UpData.h" />

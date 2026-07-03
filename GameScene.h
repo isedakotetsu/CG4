@@ -3,6 +3,7 @@
 #include "Stage.h"
 #include "player.h"
 #include "graph.h"
+#include "number.h"
 
 using namespace KamataEngine;
 
@@ -26,6 +27,6 @@ private:
 	KamataEngine::Model* model_ = nullptr;
 	player* player_ = nullptr;
 	KamataEngine::Model* model2_ = nullptr;
-
+	number* number_ = nullptr;
 
 };
