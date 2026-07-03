@@ -2,7 +2,7 @@
 #include <KamataEngine.h>
 #include "Stage.h"
 #include "player.h"
-
+#include "graph.h"
 
 using namespace KamataEngine;
 
@@ -19,6 +19,7 @@ public:
 private:
 	
 	Stage* stage_ = nullptr;
+	graph* graph_ = nullptr;
 	KamataEngine::Model* Titlemodel_ = nullptr;
 	KamataEngine::Camera camera_;
 	KamataEngine::WorldTransform worldTransform_;

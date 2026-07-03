@@ -11,6 +11,9 @@ void GameScene::Initialize()
 	stage_ = new Stage();
 	stage_->Initialize();
 
+	graph_ = new graph();
+	graph_->Initialize();
+
 	player_ = new player();
 
 	model2_ = Model::CreateFromOBJ("ningen", true);
@@ -25,6 +28,7 @@ void GameScene::Initialize()
 void GameScene::UpDate()
 {
 	stage_->UpDate();
+	graph_->UpDate();
     player_->UpDate(); 
 }
 
@@ -34,6 +38,7 @@ void GameScene::Draw()
 
 	Sprite::PreDraw();
 	stage_->Draw();
+	graph_->Draw();
 	Sprite::PostDraw();
 
 
