@@ -4,6 +4,7 @@
 #include "player.h"
 #include "graph.h"
 #include "number.h"
+#include "Particle.h"
 
 using namespace KamataEngine;
 
@@ -14,6 +15,8 @@ public:
 	void UpDate();
 
 	void Draw();
+
+	void ParticleBorn(KamataEngine::Vector3 position);
 
 	~GameScene();
 
@@ -28,5 +31,10 @@ private:
 	player* player_ = nullptr;
 	KamataEngine::Model* model2_ = nullptr;
 	number* number_ = nullptr;
+
+	// パーティクル３Dモデルデータ
+	KamataEngine::Model* modelParticle_ = nullptr;
+	// パーティクル
+	std::list<Particle*> particles;
 
 };
