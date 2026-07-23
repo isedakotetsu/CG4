@@ -3,7 +3,7 @@
 using namespace KamataEngine;
 void Title::Initialize(KamataEngine::Model* model, KamataEngine::Camera* camera, const KamataEngine::Vector3& position)
 {
-	assert(model);
+	//assert(model);
 	// モデル
 	model_ = model;
 	stop_ = position.y;

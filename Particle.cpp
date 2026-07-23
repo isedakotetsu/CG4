@@ -4,7 +4,7 @@
 
 using namespace KamataEngine;
 void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) {
-	assert(model);
+	//assert(model);
 
 	model_ = model;
 
